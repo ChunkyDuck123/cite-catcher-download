@@ -33,3 +33,33 @@
   if(mq.addEventListener)mq.addEventListener('change',setMode);else if(mq.addListener)mq.addListener(setMode);
   setMode();
 })();
+
+// Image accordion: on screens 700px and wider, the feature card you point at or tab to opens wider.
+// Card text fades out while the cards move and comes back once they've settled.
+(function(){
+  var row=document.getElementById('acc');if(!row)return;
+  var cards=[].slice.call(row.querySelectorAll('.shot'));
+  var wide=window.matchMedia('(min-width: 700px)'),still=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var timer;
+  function settle(){clearTimeout(timer);row.classList.remove('moving')}
+  function open(c){
+    if(!row.classList.contains('acc')||c.classList.contains('open'))return;
+    cards.forEach(function(x){x.classList.toggle('open',x===c)});
+    row.classList.add('moving');clearTimeout(timer);timer=setTimeout(settle,450);
+  }
+  cards.forEach(function(c){
+    c.addEventListener('mouseenter',function(){open(c)});
+    c.addEventListener('focus',function(){open(c)});
+    c.addEventListener('transitionend',function(e){if(e.target===c&&e.propertyName==='flex-grow'&&c.classList.contains('open'))settle()});
+  });
+  function setMode(){
+    var on=wide.matches&&!still.matches;
+    row.classList.toggle('acc',on);settle();
+    cards.forEach(function(c,i){
+      c.classList.toggle('open',on&&i===0);
+      if(on){c.tabIndex=0;c.setAttribute('role','group');c.setAttribute('aria-label',c.querySelector('h3').textContent)}else{c.removeAttribute('tabindex');c.removeAttribute('role');c.removeAttribute('aria-label')}
+    });
+  }
+  [wide,still].forEach(function(m){if(m.addEventListener)m.addEventListener('change',setMode);else if(m.addListener)m.addListener(setMode)});
+  setMode();
+})();

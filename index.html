@@ -81,18 +81,15 @@
    </div>
   </div>
  </figure>
- <!-- PLACEHOLDER (screenshots): each card below has a drawn preview inside <div class="pic">.
-      To use a real screenshot, replace everything inside that div with, for example:
-      <img src="media/shot-1.png" alt="Describe what the screenshot shows" width="560" height="380"> -->
- <div class="shots">
-  <div class="shot"><div class="pic"><div class="mini" role="img" aria-label="A caught quote card showing its source and author">
-   <div class="q new"><h4>Greta Thunberg</h4><small>Web page · Encyclopedia Britannica</small><blockquote>"Greta Thunberg was just eight years old when she became passionate about climate change…"</blockquote><div class="row"><span>(Britannica Editors)</span></div></div></div></div>
+ <!-- SCREENSHOTS: all three cards use real screenshots from media/. To swap one, change its <img> src, size and alt.
+      EFFECT (Image accordion): on wide screens, pointing at or tabbing to a card opens it wider while the others
+      narrow. Styles in effects.css, code in effects.js. Phones, reduced motion and no JavaScript get the plain grid. -->
+ <div class="shots" id="acc">
+  <div class="shot"><div class="pic photo"><img class="tall" src="media/app-catching.webp" width="660" height="737" loading="lazy" decoding="async" alt="The Cite Catcher window with Catching on and the essay George Washington set to MLA 9. Two caught quotes, from Wikipedia and Encyclopedia Britannica, each show their source and a Copy with citation button."></div>
    <div class="txt"><h3>Every copy is caught with its source</h3><p>Copy a quote and it shows up with the page's title, author and date filled in when the page provides them. Check each citation.</p></div></div>
-  <div class="shot"><div class="pic"><div class="mini menu" role="img" aria-label="A list of essays to switch between"><div class="lbl" style="padding:0 8px">Essay</div><div class="on">Climate policy paper</div><div>History 150 response</div><div>Petco case study</div><div class="add">+ New essay</div></div></div>
+  <div class="shot"><div class="pic photo"><img src="media/essay-list.webp" width="660" height="467" loading="lazy" decoding="async" alt="The Cite Catcher essay menu open, listing George Washington with a check mark, Climate Policy Essay and Intro to Psych Paper, followed by New Essay, Rename Essay and Delete Essay."></div>
    <div class="txt"><h3>One list per essay</h3><p>Name each essay and switch between them, so sources from different classes never mix.</p></div></div>
-  <div class="shot"><div class="pic"><div class="mini" role="img" aria-label="A works cited list with a style switcher and a Copy Works Cited button"><div class="seg" style="margin:0 0 10px"><span class="on">MLA 9</span><span>APA 7</span><span>Chicago 18</span></div>
-   <p class="cite">Heilbroner, Robert L. "The Wealth of Nations." <i>Encyclopedia Britannica</i>.</p><p class="cite">"Greta Thunberg." <i>Wikipedia</i>.</p>
-   <div style="text-align:right"><span class="pill">Copy Works Cited</span></div></div></div>
+  <div class="shot"><div class="pic photo"><img src="media/works-cited.webp" width="900" height="380" loading="lazy" decoding="async" alt="A Works Cited page pasted into Google Docs with three MLA entries: an article from the Miller Center, a Wikipedia page and an Encyclopedia Britannica entry, each with a hanging indent."></div>
    <div class="txt"><h3>Your works cited, one click away</h3><p>Switch between MLA, APA and Chicago, then paste the full list into your paper.</p></div></div>
  </div>
  <p class="meta">Wikipedia and encyclopedia entries are formatted as regular web pages. Check them against your style guide.</p>

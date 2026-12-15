@@ -30,3 +30,18 @@
 .xv.live{height:220vh}
 .xv.live .xv-stage{position:sticky;top:70px;height:calc(100vh - 70px);height:calc(100svh - 70px);padding-block:0}
 @media (prefers-reduced-motion:reduce){.xv.live{height:auto}.xv.live .xv-stage{position:relative;height:auto}.xv.live .xl{opacity:1}}
+
+/* Image accordion (700px and wider; JS adds .acc). The open card grows and shows its description;
+   closed cards show the title only (description kept for screen readers). Text hides while cards move. */
+.shots.acc{display:flex;gap:16px}
+.shots.acc .shot{position:relative;flex:1 1 0;min-width:0;transition:flex-grow .35s ease,border-color .2s;cursor:default}
+.shots.acc .shot.open{flex-grow:2.1;border-color:var(--acc)}
+.shots.acc .shot:focus-visible{outline:3px solid var(--accink);outline-offset:3px}
+.shots.acc .pic{height:300px;min-height:0}
+.shots.acc .pic img{width:auto;height:auto;max-width:100%;max-height:264px;transition:max-height .35s ease}
+.shots.acc .pic img.tall{max-width:100%}
+.shots.acc .shot:not(.open) .pic img{max-height:190px}
+.shots.acc .txt{transition:opacity .15s ease}
+.shots.acc.moving .txt{opacity:0}
+.shots.acc .shot:not(.open) .txt p{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:1099px){.shots.acc{gap:12px}.shots.acc .shot.open{flex-grow:1.9}.shots.acc .pic{height:240px;padding:14px 10px}.shots.acc .pic img{max-height:210px}.shots.acc .shot:not(.open) .pic img{max-height:150px}.shots.acc .txt{padding:14px 14px 18px}.shots.acc .txt h3{font-size:16px}}

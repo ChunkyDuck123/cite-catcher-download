@@ -104,7 +104,8 @@ nav .links a:hover{color:var(--ink)}
 .shot{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .shot .pic{background:linear-gradient(160deg,var(--acc2),var(--alt));padding:22px 18px;min-height:190px;display:flex;align-items:center;justify-content:center}
 .shot .pic>*{width:100%;max-width:280px}
-.shot .pic img{max-width:100%;height:auto;border-radius:10px;display:block}
+.shot .pic img{max-width:100%;height:auto;border-radius:10px;display:block;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.shot .pic.photo{padding:18px 14px}.shot .pic.photo>*{max-width:100%}.shot .pic img.tall{max-width:250px}
 .shot .txt{padding:18px 20px 22px}
 .shot .txt p{color:var(--sub);margin-top:6px;font-size:15px}
 .mini{background:var(--win);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12.5px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
