@@ -41,10 +41,9 @@
   <div class="first"><b>First time opening it</b>It's a free student project and isn't signed by Apple yet, so macOS will say it can't verify the app. That's expected.
    <ol><li>Open the app once. When the warning appears, click Done, not Move to Trash.</li><li>Go to System Settings &gt; Privacy &amp; Security.</li><li>Scroll down and click Open Anyway.</li></ol></div>
  </div>
- <div class="demo" id="how">
-  <!-- PLACEHOLDER (demo video): when the recording exists, save it as media/demo.mp4 and add this line
-       after the drawn window below:
-       <button class="play" type="button" data-video="media/demo.mp4"><i aria-hidden="true"></i>Watch the 20-second demo</button> -->
+ <div class="demo has-play" id="how">
+  <!-- DEMO VIDEO: the button below opens media/demo.mp4 (25 seconds, no sound) in a pop-up player.
+       The player is the <dialog> near the end of this page; the poster frame is media/demo-poster.webp. -->
   <div class="win" role="img" aria-label="The Cite Catcher window, showing an essay with two caught quotes and a Copy Works Cited button">
    <div class="bar"><b><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 9v3M14 9v3"/></svg>Cite Catcher</b><small>Catching</small><span class="tog"></span></div>
    <div class="wbody">
@@ -60,6 +59,7 @@
    </div>
    <div class="foot"><span class="ghost">Undo last</span><span class="pill">Copy Works Cited</span></div>
   </div>
+  <button class="play" type="button" aria-haspopup="dialog"><i aria-hidden="true"></i>Watch the demo</button>
  </div>
 </div></section>
 
@@ -128,22 +128,29 @@
 
 <footer><span>Cite Catcher 1.0 · Free for Mac</span><div class="flinks"><a href="#privacy">Privacy</a> · <a href="help.html">Help</a> · <a href="#contact">Contact</a></div></footer>
 
+<dialog class="vd" id="demo-player" aria-label="Cite Catcher demo video">
+ <form method="dialog"><button class="vclose" type="submit" aria-label="Close the demo"><span aria-hidden="true">×</span></button></form>
+ <video controls muted playsinline preload="none" poster="media/demo-poster.webp" aria-label="Cite Catcher demo video, 25 seconds, no sound">
+  <source src="media/demo.mp4" type="video/mp4">
+ </video>
+ <p class="vmsg" hidden>The demo video couldn't load. Try again later.</p>
+</dialog>
+
 <script>
-// Plays the demo video when the button is pressed. No tracking.
+// Opens the demo video in a pop-up player. No tracking.
+// Starts playing on open, except with reduced motion, where it waits for you to press play.
 (function(){
-  var b=document.querySelector('.play');if(!b)return;
+  var b=document.querySelector('.play'),d=document.getElementById('demo-player');if(!b||!d)return;
+  var v=d.querySelector('video'),msg=d.querySelector('.vmsg');
+  if(typeof d.showModal!=='function'){b.addEventListener('click',function(){location.href='media/demo.mp4';});return;}
+  var calm=function(){return window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;};
+  v.querySelector('source').addEventListener('error',function(){msg.hidden=false;v.hidden=true;});
   b.addEventListener('click',function(){
-    var box=b.parentNode,v=document.createElement('video');
-    v.src=b.getAttribute('data-video');v.controls=true;v.autoplay=true;v.playsInline=true;
-    v.setAttribute('aria-label','Cite Catcher demo video');
-    v.addEventListener('error',function(){
-      box.replaceChildren.apply(box,saved);
-      var s=document.createElement('span');s.className='soon';s.textContent='Demo video coming soon';
-      box.querySelector('.play').replaceWith(s);
-    });
-    var saved=Array.prototype.slice.call(box.childNodes);
-    box.replaceChildren(v);
+    d.showModal();v.focus();
+    if(!calm()){var p=v.play();if(p&&p.catch)p.catch(function(){});}
   });
+  d.addEventListener('close',function(){v.pause();b.focus();});
+  d.addEventListener('click',function(e){if(e.target===d)d.close();});
 })();
 </script>
 <script src="effects.js" defer></script>
