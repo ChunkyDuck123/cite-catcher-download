@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cite Catcher Help: Install, Permissions and Uninstall</title>
+<meta name="claude:search" content="The help page for Cite Catcher, a free Mac citation app. It walks through installing it, opening it the first time, the Mac permissions it asks for, private browsing, where quotes are saved, and how to uninstall it completely. Simple gray and purple look.">
+<meta name="description" content="How to open Cite Catcher the first time, which Mac permissions it asks for and why, and how to remove it completely.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1d21" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main">
+ <a class="logo" href="index.html"><span class="mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 9v3M14 9v3"/></svg></span>Cite Catcher</a>
+ <div class="links"><a href="index.html#how">How it works</a><a href="index.html#privacy">Privacy</a><a href="help.html" aria-current="page">Help</a><a href="index.html#contact">Contact</a></div>
+ <a class="btn sm" href="index.html#download">Download</a>
+</nav>
+
+<main id="main" class="band"><div class="doc">
+ <h1>Cite Catcher help</h1>
+ <p class="intro">Setting it up takes a couple of minutes. Here's how to open it the first time, what macOS will ask you, and how to remove it completely if you ever want to.</p>
+ <div class="toc" aria-label="On this page">
+  <a href="#install">Install</a><a href="#first-open">First time opening it</a><a href="#permissions">Permissions</a><a href="#private">Private browsing</a><a href="#data">Where your quotes are saved</a><a href="#uninstall">Uninstall</a><a href="#contact">Contact</a>
+ </div>
+
+ <section class="sec" id="install">
+  <h2>Install</h2>
+  <p>Cite Catcher 1.0 is free and about 5 MB. It's built for Apple silicon Macs. It hasn't been tested on Intel Macs or on macOS 14 yet.</p>
+  <ol class="steps">
+   <li>Open the Cite Catcher <b>.dmg</b> file you downloaded. It's usually in your Downloads folder.</li>
+   <li>Drag the Cite Catcher app into your <b>Applications</b> folder.</li>
+   <li>Eject the Cite Catcher disk in Finder's sidebar. You can delete the .dmg file afterwards.</li>
+  </ol>
+ </section>
+
+ <section class="sec" id="first-open">
+  <h2>First time opening it</h2>
+  <p>Cite Catcher is a free student project and isn't signed by Apple yet, so the first time you open it macOS will say it can't verify the app. That's expected, and you only need to do this once.</p>
+  <ol class="steps">
+   <li>Open Cite Catcher from your Applications folder, then close the warning.</li>
+   <li>Open <b>System Settings</b> and go to <b>Privacy &amp; Security</b>.</li>
+   <li>Scroll down to the Security area and click <b>Open Anyway</b> next to the message about Cite Catcher.</li>
+   <li>Confirm with <b>Open</b>, and enter your Mac password or use Touch ID if it asks.</li>
+  </ol>
+  <div class="callout"><b>Don't see Open Anyway?</b> Try opening Cite Catcher once more, then go straight back to Privacy &amp; Security. The button only shows up after you've tried to open the app.</div>
+ </section>
+
+ <section class="sec" id="permissions">
+  <h2>Permissions</h2>
+  <p>macOS asks before any app can see what you copy or which page you're on. Cite Catcher needs two kinds of permission. Choose <b>Allow</b> for both.</p>
+  <h3>Automation for Safari, Chrome and Preview</h3>
+  <p>This lets Cite Catcher see which web page or PDF a quote came from, so it can fill in the title, author and date. macOS asks once for each app the first time you copy from it.</p>
+  <h3>"Paste from Other Apps"</h3>
+  <p>This lets Cite Catcher read the text you copy. When macOS asks, choose <b>Allow</b>.</p>
+  <h3>No Accessibility access</h3>
+  <p>Cite Catcher never needs Accessibility access. If you're ever asked for it on Cite Catcher's behalf, you can say no.</p>
+  <div class="callout"><b>Clicked Don't Allow by mistake?</b> Open System Settings &gt; Privacy &amp; Security. Under <b>Automation</b>, find Cite Catcher and turn on Safari, Chrome and Preview. For "Paste from Other Apps", find Cite Catcher in Privacy &amp; Security and change it to Allow.</div>
+ </section>
+
+ <section class="sec" id="private">
+  <h2>Private browsing and things it skips</h2>
+  <p>Cite Catcher only reads text you copy in Safari, Chrome or Preview, and only while an essay is active and Catching is on.</p>
+  <p>It skips copies an app marks as private, anything you copy in a Chrome incognito window, and sites like Google Docs, Gmail, Canvas and ChatGPT. You can edit that list of sites.</p>
+  <div class="callout"><b>Two things to know.</b> Cite Catcher can't tell when you're in a Safari private window, so turn off Catching before private browsing in Safari. And not every app marks passwords as private, so turn off Catching before you copy a password.</div>
+ </section>
+
+ <section class="sec" id="data">
+  <h2>Where your quotes are saved</h2>
+  <p>Your essays, quotes and sources are saved in one file on your Mac:</p>
+  <div class="path"><code>~/Library/Application Support/Cite Catcher/library.json</code><button class="copy" type="button">Copy</button></div>
+  <p>Cite Catcher has no accounts, analytics or tracking. The only time it goes online is to reopen the page or PDF you copied from, to read its title, author and date.</p>
+ </section>
+
+ <section class="sec" id="uninstall">
+  <h2>Uninstall and remove everything</h2>
+  <p>There's no delete-all button inside the app, so here's how to remove it completely.</p>
+  <ol class="steps">
+   <li>If you turned on <b>Open at Login</b>, turn it off first. You can also check System Settings &gt; General &gt; Login Items.</li>
+   <li><b>Quit</b> Cite Catcher from its menu bar icon.</li>
+   <li>Drag the Cite Catcher app from Applications to the <b>Trash</b>, along with any Cite Catcher shortcut on your Desktop.</li>
+   <li>In Finder, choose <b>Go &gt; Go to Folder</b> (or press <kbd>Shift</kbd> <kbd>Command</kbd> <kbd>G</kbd>), paste each path below, and move what it shows to the Trash.
+    <div class="path"><code>~/Library/Application Support/Cite Catcher</code><button class="copy" type="button">Copy</button></div>
+    <div class="path"><code>~/Library/Preferences/com.citecatcher.app.plist</code><button class="copy" type="button">Copy</button></div>
+   </li>
+   <li>These two may not exist on your Mac. If they do, move them to the Trash too.
+    <div class="path"><code>~/Library/Caches/com.citecatcher.app</code><button class="copy" type="button">Copy</button></div>
+    <div class="path"><code>~/Library/HTTPStorages/com.citecatcher.app</code><button class="copy" type="button">Copy</button></div>
+   </li>
+   <li>Empty the Trash. Cite Catcher and all your saved quotes are now gone.</li>
+  </ol>
+  <div class="callout"><b>Want to keep your quotes?</b> Copy the <b>library.json</b> file from the Cite Catcher folder somewhere safe before you delete it.</div>
+ </section>
+
+ <section class="sec" id="contact">
+  <h2>Still stuck?</h2>
+  <p>Questions, bugs or worries about privacy? Email me anytime and I'll answer personally.</p>
+  <a class="mail" href="mailto:citecatcher@gmail.com">citecatcher@gmail.com</a>
+ </section>
+</div></main>
+
+<footer><span>Cite Catcher 1.0 · Free for Mac</span><div class="flinks"><a href="index.html#privacy">Privacy</a> · <a href="help.html">Help</a> · <a href="index.html#contact">Contact</a></div></footer>
+
+<script>
+// Copy buttons for the folder paths. No tracking.
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.previousElementSibling.textContent;
+    function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback)}else{fallback()}
+    function fallback(){var r=document.createRange();r.selectNodeContents(b.previousElementSibling);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done()}catch(e){b.textContent='Press Command-C'}}
+  });
+});
+</script>
+</body>
+</html>
