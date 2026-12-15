@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#1c1d21" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="effects.css">
 <!-- Link previews (Reddit, iMessage, Discord). Once the site has its address, add:
      <meta property="og:url" content="https://YOUR-SITE-ADDRESS/">
      <meta property="og:image" content="https://YOUR-SITE-ADDRESS/media/preview.png"> -->
@@ -64,6 +65,22 @@
 
 <section class="band alt"><div class="in">
  <div class="head"><h2>Copy like you always do. The citation writes itself.</h2><p>Pick your essay, leave Catching on, and research the way you already do in Safari, Chrome or Preview.</p></div>
+
+ <!-- EFFECT (Exploded view): the app window splits into its four labeled parts as you scroll, then reassembles.
+      Styles in effects.css, scroll code in effects.js. Without JavaScript or with reduced motion, it shows the split view, still. -->
+ <figure class="xv" id="xv" aria-label="The four parts of the Cite Catcher window">
+  <div class="xv-stage">
+   <div class="xv-win">
+    <div class="xp xp1" style="--i:0"><p class="xl"><span aria-hidden="true">1</span>Turn Catching on when you start researching</p><div class="xd" aria-hidden="true"><div class="bar"><b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 9v3M14 9v3"/></svg>Cite Catcher</b><small>Catching</small><span class="tog"></span></div></div></div>
+    <div class="xp xp2" style="--i:1"><p class="xl"><span aria-hidden="true">2</span>Pick the essay and the citation style</p><div class="xd" aria-hidden="true"><div class="wbody"><div class="lbl">Essay</div><span class="sel">Climate policy paper ▾</span>
+     <div class="seg"><span class="on">MLA 9</span><span>APA 7</span><span>Chicago 18</span></div></div></div></div>
+    <div class="xp xp3" style="--i:2"><p class="xl"><span aria-hidden="true">3</span>Quotes you copy land here with their source</p><div class="xd" aria-hidden="true"><div class="wbody"><div class="q new"><h4>The Wealth of Nations<span class="just">Just caught</span></h4><small>Web page · Encyclopedia Britannica</small>
+     <blockquote>"The Wealth of Nations, work by the Scottish economist and philosopher Adam Smith, first published in 1776…"</blockquote>
+     <div class="row"><span>(Heilbroner)</span><span>Copy with citation</span></div></div></div></div></div>
+    <div class="xp xp4" style="--i:3"><p class="xl"><span aria-hidden="true">4</span>Copy the whole works cited in one click</p><div class="xd" aria-hidden="true"><div class="foot"><span class="ghost">Undo last</span><span class="pill">Copy Works Cited</span></div></div></div>
+   </div>
+  </div>
+ </figure>
  <!-- PLACEHOLDER (screenshots): each card below has a drawn preview inside <div class="pic">.
       To use a real screenshot, replace everything inside that div with, for example:
       <img src="media/shot-1.png" alt="Describe what the screenshot shows" width="560" height="380"> -->
@@ -133,5 +150,6 @@
   });
 })();
 </script>
+<script src="effects.js" defer></script>
 </body>
 </html>

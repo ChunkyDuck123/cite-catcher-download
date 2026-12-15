@@ -1,0 +1,32 @@
+/* Exploded view. Default (no JS, or reduced motion): parts shown apart, labels visible, nothing moves. */
+.xv{margin:0 0 clamp(28px,4vw,48px)}
+.xv-stage{position:relative;display:flex;justify-content:center;align-items:center;padding:calc(1.5*var(--gap) + 12px) 0;--e:1}
+.xv-win{position:relative;width:min(380px,100%);font-size:13px;flex:none}
+.xv-win:before{content:"";position:absolute;inset:0;border-radius:14px;background:var(--win);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.18);opacity:calc(1 - var(--e))}
+.xp{position:relative;background:var(--win);border:1px solid color-mix(in srgb,var(--line) calc(var(--e)*100%),transparent);border-radius:calc(var(--e)*12px);
+  box-shadow:0 10px 28px rgba(0,0,0,calc(var(--e)*.14));transform:translateY(calc((var(--i) - 1.5)*var(--gap)*var(--e)))}
+.xp1{border-top-left-radius:max(14px,calc(var(--e)*12px));border-top-right-radius:max(14px,calc(var(--e)*12px))}
+.xp4{border-bottom-left-radius:max(14px,calc(var(--e)*12px));border-bottom-right-radius:max(14px,calc(var(--e)*12px))}
+.xp .wbody{padding:12px 14px}
+.xp2 .wbody{padding-bottom:12px}.xp3 .wbody{padding-top:4px}
+.xp3 .q{margin:0}
+.xp .foot{border-top:0}
+/* labels sit beside each part on wide screens and above it on narrow ones; they move with the part */
+.xv{--gap:40px}
+.xl{position:absolute;left:calc(100% + 26px);top:50%;transform:translateY(-50%);width:220px;margin:0;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;line-height:1.3;color:var(--ink);transition:opacity .25s ease}
+.xl:before{content:"";position:absolute;right:calc(100% + 4px);top:50%;width:18px;border-top:1px solid var(--line)}
+.xl span{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+.xv.live .xl{opacity:0}
+.xv.live.settled .xl{opacity:1}
+@media(min-width:861px){.xv-win{margin-right:250px}}
+@media(max-width:860px){
+  .xv{--gap:48px}
+  .xl{left:2px;top:auto;bottom:calc(100% + 8px);transform:none;width:auto;font-size:14px;gap:8px;white-space:nowrap}
+  .xl:before{display:none}
+  .xl span{width:22px;height:22px;font-size:12px}
+  .xv-stage{padding-top:calc(1.5*var(--gap) + 40px)}
+}
+/* live mode: a tall track with a pinned stage; JS sets --e from 0 to 1 and back */
+.xv.live{height:220vh}
+.xv.live .xv-stage{position:sticky;top:70px;height:calc(100vh - 70px);height:calc(100svh - 70px);padding-block:0}
+@media (prefers-reduced-motion:reduce){.xv.live{height:auto}.xv.live .xv-stage{position:relative;height:auto}.xv.live .xl{opacity:1}}
