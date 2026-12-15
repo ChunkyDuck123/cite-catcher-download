@@ -1,5 +1,4 @@
 # Cite Catcher
-# Cite Catcher
 
 Cite Catcher is a free Mac menu bar app that saves every quote you copy with its source, then builds your works cited in MLA 9, APA 7 or Chicago 18.
 
@@ -31,7 +30,7 @@ Built for Apple silicon Macs. It hasn't been tested on Intel Macs or on macOS 14
 
 Your quotes stay on your Mac. Cite Catcher only reads text you copy in Safari, Chrome or Preview while an essay is active and Catching is on. It goes online only to reopen the page or PDF you copied from, to read its title, author and date. No accounts, analytics or tracking. Turn off Catching before private browsing in Safari.
 
-Full setup, permission and uninstall steps are on the [help page](https://ChunkyDuck123.github.io/cite-catcher-download/help.html). (To be added)
+Full setup, permission and uninstall steps are on the [help page](https://ChunkyDuck123.github.io/cite-catcher-download/help.html).
 
 ## About this repo
 
