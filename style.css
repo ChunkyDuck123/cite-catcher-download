@@ -53,6 +53,10 @@ nav .links a:hover{color:var(--ink)}
 .btn.sm{font-size:15px;padding:9px 16px;min-height:40px;border-radius:10px}
 .btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--accink);outline-offset:3px}
 .meta{font-size:14px;color:var(--sub);margin-top:12px}
+.win-ask{font-size:14px;color:var(--sub);margin-top:6px}
+.win-ask a{font-weight:600;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.win-ask a:hover{text-decoration-thickness:2px}
+.vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 
 /* Hero */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
