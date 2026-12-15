@@ -62,7 +62,7 @@ nav .links a:hover{color:var(--ink)}
 .first ol{margin:6px 0 0;padding-left:20px;color:var(--sub)}
 .first li{margin:2px 0}
 .first a{font-weight:600}
-.demo{position:relative;border-radius:18px;background:linear-gradient(160deg,var(--acc2),var(--alt));padding:clamp(18px,3vw,36px) clamp(18px,3vw,36px) 72px;display:flex;justify-content:center}
+.demo{position:relative;border-radius:18px;background:linear-gradient(160deg,var(--acc2),var(--alt));padding:clamp(18px,3vw,36px);display:flex;justify-content:center}
 .demo video{width:100%;border-radius:12px;display:block;background:#000}
 .play{position:absolute;right:18px;bottom:18px;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.72);color:#fff;font-family:inherit;font-weight:600;font-size:14px;line-height:1.2;padding:8px 14px 8px 10px;border-radius:999px;border:0;cursor:pointer}
 .play:hover{background:rgba(0,0,0,.85)}

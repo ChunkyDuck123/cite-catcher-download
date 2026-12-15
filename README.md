@@ -16,7 +16,7 @@ Version 1.0 · Free · About 5 MB
 
 Cite Catcher is a free student project and isn't signed by Apple yet, so macOS will say it can't verify the app. That's expected, and you only do this once.
 
-1. Open the app once and close the warning.
+1. Open the app once. When the warning appears, click Done, not Move to Trash.
 2. Go to System Settings > Privacy & Security.
 3. Scroll down and click Open Anyway.
 
